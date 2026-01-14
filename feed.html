@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feed - Nuestro Baúl</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="feed-page">
+    <!-- Header fijo -->
+    <header class="header">
+        <nav class="nav">
+            <a href="index.html" class="nav-link">← Volver</a>
+            <span class="nav-title">Feed</span>
+        </nav>
+    </header>
+
+    <!-- Contenedor principal del feed -->
+    <main class="feed-container">
+        <!-- Formulario para nueva publicación -->
+        <div class="post-composer">
+            <div class="composer-header">
+                <div class="author-selector">
+                    <button class="author-btn active" data-author="rigbin">
+                        <span class="author-avatar author-avatar-rigbin">R</span>
+                        <span>Rigbin</span>
+                    </button>
+                    <button class="author-btn" data-author="candy">
+                        <span class="author-avatar author-avatar-candy">C</span>
+                        <span>Candy</span>
+                    </button>
+                </div>
+            </div>
+
+            <textarea
+                class="composer-textarea"
+                placeholder="¿Qué quieres compartir?"
+                rows="3"
+            ></textarea>
+
+            <div class="composer-media-preview" id="mediaPreview"></div>
+
+            <div class="composer-footer">
+                <div class="composer-actions">
+                    <button class="action-btn" id="addImageBtn" title="Añadir imagen">
+                        <span>🖼️</span>
+                    </button>
+                    <button class="action-btn" id="addVideoBtn" title="Añadir video">
+                        <span>🎥</span>
+                    </button>
+                    <button class="action-btn" id="addLinkBtn" title="Añadir link">
+                        <span>🔗</span>
+                    </button>
+                </div>
+                <button class="post-btn" id="publishBtn">Publicar</button>
+            </div>
+        </div>
+
+        <!-- Feed de publicaciones -->
+        <div class="feed" id="feed">
+            <!-- Las publicaciones se cargarán aquí dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Modal para input de URL -->
+    <div class="modal" id="urlModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Añadir desde URL</h3>
+            <input
+                type="url"
+                class="modal-input"
+                id="urlInput"
+                placeholder="Pega la URL aquí"
+            >
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="cancelUrlBtn">Cancelar</button>
+                <button class="modal-btn modal-btn-confirm" id="confirmUrlBtn">Añadir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar post -->
+    <div class="modal" id="editModal">
+        <div class="modal-content">
+            <h3 class="modal-title">Editar publicación</h3>
+            <textarea
+                class="modal-textarea"
+                id="editTextarea"
+                rows="5"
+            ></textarea>
+            <div class="modal-actions">
+                <button class="modal-btn modal-btn-cancel" id="cancelEditBtn">Cancelar</button>
+                <button class="modal-btn modal-btn-confirm" id="confirmEditBtn">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver video completo -->
+    <div class="modal video-modal" id="videoModal">
+        <div class="video-modal-content">
+            <button class="video-close-btn" id="closeVideoBtn">✕</button>
+            <div class="video-container" id="videoContainer">
+                <!-- El video se cargará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/feed.js"></script>
+</body>
+</html>
